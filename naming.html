@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunjang Global — 서비스명 시나리오 v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --hot-pink: #FF4E8E;
+  --lime: #B8E04A;
+  --black: #0D0D0D;
+  --off-white: #F5F2ED;
+  --cream: #EDE9E1;
+  --mid: #8A8680;
+  --card-bg: #FFFFFF;
+
+  /* contributor colors */
+  --c-lou: #F5A78D;
+  --c-hodo: #9AA5C0;
+  --c-jayden: #F5D67A;
+  --c-riri: #F2A6CC;
+  --c-whale: #9CC8F2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--black);
+  color: var(--off-white);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+header {
+  padding: 32px 48px 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.header-left { display: flex; flex-direction: column; gap: 4px; }
+.eyebrow {
+  font-size: 10px; font-weight: 500; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--mid);
+}
+.header-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px; line-height: 1; letter-spacing: .04em;
+  color: var(--off-white);
+}
+.header-title span { color: var(--hot-pink); }
+.header-meta {
+  font-size: 11px; color: var(--mid);
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.pill {
+  background: rgba(255,255,255,0.07); border: 0.5px solid rgba(255,255,255,0.15);
+  padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 500;
+  color: var(--off-white); letter-spacing: .04em;
+}
+.pill.active { background: var(--hot-pink); border-color: var(--hot-pink); }
+
+/* ── MAIN LAYOUT ── */
+main { padding: 40px 48px 80px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 24px 0 8px;
+}
+.section-divider-label {
+  font-size: 11px; font-weight: 500; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--off-white); white-space: nowrap;
+}
+.section-divider-note {
+  font-size: 10px; color: rgba(138,134,128,.7); white-space: nowrap;
+}
+.section-divider-line {
+  flex: 1; height: 0.5px; background: rgba(255,255,255,.1);
+}
+
+/* ── TOP CARDS (메인 3안) ── */
+.card-row-top {
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+.card-wide {
+  background: #161616;
+  border: 0.5px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .2s, transform .15s;
+  position: relative;
+}
+.card-wide::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: rgba(255,255,255,.12);
+  transition: background .2s;
+}
+.card-wide.open::before { background: var(--hot-pink); }
+.card-wide:hover { border-color: rgba(255,255,255,.25); transform: translateY(-1px); }
+
+.card-wide-header {
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.card-badge-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px; color: rgba(255,255,255,.08);
+  line-height: 1; flex-shrink: 0; width: 52px;
+  transition: color .2s;
+}
+.card-wide.open .card-badge-num,
+.card-wide:hover .card-badge-num { color: rgba(255,255,255,.2); }
+
+.card-name-block { flex: 1; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.card-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 38px; letter-spacing: .04em;
+  color: var(--off-white); line-height: 1;
+  transition: color .2s;
+}
+.card-wide:hover .card-name,
+.card-wide.open .card-name { color: #fff; }
+
+.card-tagline {
+  font-size: 11px; color: var(--mid); font-weight: 300;
+  font-style: italic; letter-spacing: .02em;
+}
+
+.card-preview {
+  font-size: 12px; color: rgba(138,134,128,.8);
+  margin-left: auto; flex-shrink: 0; max-width: 320px;
+  text-align: right; line-height: 1.5;
+  display: flex; align-items: center; gap: 10px;
+}
+.chevron {
+  width: 22px; height: 22px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0.5px solid rgba(255,255,255,.15); border-radius: 50%;
+  transition: transform .3s, border-color .2s;
+}
+.card-wide.open .chevron { transform: rotate(180deg); border-color: var(--hot-pink); }
+.chevron svg { width: 10px; height: 10px; }
+
+/* ── EXPANDED CONTENT ── */
+.card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s cubic-bezier(.4,0,.2,1);
+}
+.card-body.open { max-height: 800px; }
+
+.card-body-inner {
+  border-top: 0.5px solid rgba(255,255,255,.08);
+  padding: 26px 28px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.body-section-title {
+  font-size: 9px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--mid); margin-bottom: 12px;
+}
+
+.body-desc {
+  font-size: 13px; color: rgba(245,242,237,.78); line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.pc-list { display: flex; flex-direction: column; gap: 6px; }
+.pc-item {
+  font-size: 12px; line-height: 1.5;
+  padding-left: 12px; position: relative;
+}
+.pc-item::before {
+  content: ''; position: absolute; left: 0; top: 7px;
+  width: 4px; height: 4px; border-radius: 50%;
+}
+.pc-item.pro { color: rgba(245,242,237,.85); }
+.pc-item.pro::before { background: var(--lime); }
+.pc-item.con { color: rgba(138,134,128,.85); }
+.pc-item.con::before { background: var(--hot-pink); opacity: .7; }
+
+.score-grid { display: flex; flex-direction: column; gap: 8px; }
+.score-item { display: flex; align-items: center; gap: 10px; }
+.score-label { font-size: 11px; color: var(--mid); width: 95px; flex-shrink: 0; }
+.score-bar-track {
+  flex: 1; height: 3px;
+  background: rgba(255,255,255,.08);
+  border-radius: 2px; overflow: hidden;
+}
+.score-bar-fill {
+  height: 100%; border-radius: 2px;
+  background: var(--off-white);
+  transition: width .6s .2s ease;
+}
+
+.alt-box {
+  background: rgba(29,158,117,.1);
+  border: 0.5px solid rgba(29,158,117,.3);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 11px; color: #5DCAA5; line-height: 1.6;
+  margin-top: 12px;
+}
+
+/* ── EXPLORATION GROUP ── */
+.group-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px;
+}
+.group-author {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; color: var(--off-white);
+  background: rgba(255,255,255,.05);
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 0.5px solid rgba(255,255,255,.1);
+}
+.group-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.group-summary {
+  font-size: 11px; color: var(--mid);
+  font-style: italic;
+}
+
+.name-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.name-card {
+  background: #161616;
+  border: 0.5px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding: 16px 18px 14px;
+  cursor: pointer;
+  transition: all .15s ease;
+  position: relative;
+  min-height: 110px;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+}
+.name-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 3px; height: 24px;
+  border-radius: 0 0 3px 0;
+  background: var(--mid);
+  opacity: .4;
+  transition: opacity .15s, height .15s;
+}
+.name-card:hover {
+  border-color: rgba(255,255,255,.25);
+  transform: translateY(-1px);
+  background: #1a1a1a;
+}
+.name-card:hover::before {
+  opacity: 1;
+  height: 30px;
+}
+
+.name-card[data-author="Lou"]::before { background: var(--c-lou); }
+.name-card[data-author="Hodo"]::before { background: var(--c-hodo); }
+.name-card[data-author="Jayden"]::before { background: var(--c-jayden); }
+.name-card[data-author="Riri"]::before { background: var(--c-riri); }
+.name-card[data-author="Whale"]::before { background: var(--c-whale); }
+
+.name-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px; letter-spacing: .03em;
+  line-height: 1; color: var(--off-white);
+  margin-bottom: 6px;
+}
+.name-card-formula {
+  font-size: 10px; color: var(--mid);
+  letter-spacing: .03em;
+  line-height: 1.4;
+}
+.name-card-author {
+  font-size: 9px; letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(138,134,128,.6);
+  margin-top: 8px;
+}
+
+/* ── MODAL ── */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+  padding: 20px;
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.modal {
+  background: #1a1a1a;
+  border: 0.5px solid rgba(255,255,255,.15);
+  border-radius: 14px;
+  max-width: 480px;
+  width: 100%;
+  padding: 32px;
+  position: relative;
+  transform: scale(.95);
+  transition: transform .2s;
+}
+.modal-backdrop.open .modal { transform: scale(1); }
+
+.modal-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 28px; height: 28px;
+  background: rgba(255,255,255,.05);
+  border: 0.5px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--mid);
+  transition: color .15s, border-color .15s;
+}
+.modal-close:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+
+.modal-author-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 16px;
+}
+.modal-author-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+
+.modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px; letter-spacing: .04em;
+  line-height: 1; margin-bottom: 8px;
+}
+.modal-formula {
+  font-size: 12px; color: var(--mid);
+  font-style: italic; margin-bottom: 24px;
+}
+.modal-section { margin-bottom: 18px; }
+.modal-section-title {
+  font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 10px;
+}
+.modal-desc {
+  font-size: 13px; color: rgba(245,242,237,.78);
+  line-height: 1.65;
+}
+.modal-meaning {
+  font-size: 13px; color: var(--off-white);
+  background: rgba(255,255,255,.04);
+  padding: 14px 16px;
+  border-radius: 8px;
+  border-left: 2px solid var(--hot-pink);
+  line-height: 1.6;
+}
+
+/* ── INSIGHTS PANEL ── */
+.insights-panel {
+  background: linear-gradient(135deg, rgba(255,78,142,.06), rgba(184,224,74,.04));
+  border: 0.5px solid rgba(255,78,142,.2);
+  border-radius: 14px;
+  padding: 32px 36px;
+  margin-top: 8px;
+}
+.insights-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px; letter-spacing: .04em;
+  color: var(--hot-pink);
+  margin-bottom: 20px;
+}
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.insight-item {
+  font-size: 13px; color: rgba(245,242,237,.85);
+  line-height: 1.65;
+  padding-left: 16px;
+  position: relative;
+}
+.insight-item::before {
+  content: '';
+  position: absolute; left: 0; top: 9px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--hot-pink);
+}
+.insight-item strong {
+  color: #fff; font-weight: 600;
+  display: block; margin-bottom: 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+
+/* ── HINT ── */
+.hint {
+  text-align: center; font-size: 11px; color: rgba(138,134,128,.5);
+  padding-top: 8px; letter-spacing: .06em;
+}
+
+/* ── SCROLL ANIMATION ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-wide, .name-card {
+  animation: fadeUp .5s ease both;
+}
+.card-wide:nth-child(1) { animation-delay: .05s; }
+.card-wide:nth-child(2) { animation-delay: .10s; }
+.card-wide:nth-child(3) { animation-delay: .15s; }
+
+@media (max-width: 768px) {
+  .card-body-inner { grid-template-columns: 1fr; }
+  .card-wide-header { flex-wrap: wrap; }
+  .card-preview { margin-left: 0; max-width: 100%; text-align: left; }
+  main { padding: 24px 20px 60px; }
+  header { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="eyebrow">Bunjang Global · Rebranding 2026</div>
+    <div class="header-title">서비스명 <span>시나리오</span></div>
+  </div>
+  <div class="header-meta">
+    <span class="pill active">메인 검토 3안</span>
+    <span class="pill">탐색 네이밍</span>
+    <span style="color:rgba(138,134,128,.5)">카드를 클릭해 상세 확인</span>
+  </div>
+</header>
+
+<main>
+  
+  <!-- ── 메인 3안 ── -->
+  <div class="section-divider">
+    <div class="section-divider-label">메인 검토 3안</div>
+    <div class="section-divider-note">디테일 평가 · 득실 분석 · 점수</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <div class="card-row-top">
+
+    <!-- ── 옵션 1: Bunjang Global ── -->
+    <div class="card-wide" onclick="toggleCard(this)">
+      <div class="card-wide-header">
+        <div class="card-badge-num">1</div>
+        <div class="card-name-block">
+          <div class="card-name">Bunjang Global</div>
+          <div class="card-tagline">현행 유지</div>
+        </div>
+        <div class="card-preview">Korea 진정성 + SEO 자산 그대로 유지</div>
+        <div class="chevron">
+          <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3.5L5 6.5L8 3.5"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div>
+            <div class="body-section-title">설명</div>
+            <div class="body-desc">기존 인지 자산을 그대로 레버리지. 앱 출시 타임라인을 지키면서 "your K-friend" 태그라인과 캐릭터 네이밍을 더해 포지셔닝 선명도를 끌어올리는 절충안 가능.</div>
+            <div class="alt-box">절충안 — 서비스명 유지 + "your K-friend" 태그라인 + 캐릭터 별도 네이밍</div>
+          </div>
+          <div>
+            <div class="body-section-title">득 / 실</div>
+            <div class="pc-list">
+              <div class="pc-item pro">기존 인지 레버리지 유지</div>
+              <div class="pc-item pro">K-origin 진정성 자산</div>
+              <div class="pc-item pro">SEO 연속성 · 실행 리스크 최소</div>
+              <div class="pc-item con">발음 편의성 낮음 (번장/분장)</div>
+              <div class="pc-item con">중고 이미지 탈피 어려움</div>
+              <div class="pc-item con">포지셔닝 선명도 제한</div>
+            </div>
+          </div>
+          <div>
+            <div class="body-section-title">평가</div>
+            <div class="score-grid">
+              <div class="score-item"><span class="score-label">Korea 진정성</span><div class="score-bar-track"><div class="score-bar-fill" style="width:100%"></div></div></div>
+              <div class="score-item"><span class="score-label">글로벌 포지셔닝</span><div class="score-bar-track"><div class="score-bar-fill" style="width:40%"></div></div></div>
+              <div class="score-item"><span class="score-label">팬덤 직결성</span><div class="score-bar-track"><div class="score-bar-fill" style="width:65%"></div></div></div>
+              <div class="score-item"><span class="score-label">비KPOP 확장</span><div class="score-bar-track"><div class="score-bar-fill" style="width:60%"></div></div></div>
+              <div class="score-item"><span class="score-label">실행 리스크</span><div class="score-bar-track"><div class="score-bar-fill" style="width:15%; background:var(--lime)"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 옵션 2: BIA KIM ── -->
+    <div class="card-wide" onclick="toggleCard(this)">
+      <div class="card-wide-header">
+        <div class="card-badge-num">2</div>
+        <div class="card-name-block">
+          <div class="card-name">BIA KIM</div>
+          <div class="card-tagline">bia(최애) + KIM(한국 성씨) · 페르소나 일원화</div>
+        </div>
+        <div class="card-preview">K-팬덤 자생 언어 기반 · 타겟이 이미 아는 이름</div>
+        <div class="chevron">
+          <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3.5L5 6.5L8 3.5"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div>
+            <div class="body-section-title">설명</div>
+            <div class="body-desc">글로벌 K-팬덤이 자생적으로 만든 언어 "bia(bias=최애)"에서 출발. 페르소나와 서비스명이 하나로 통합되는 구조. "My BIA is KIM" 캠페인 언어로 자연 확장 가능.</div>
+          </div>
+          <div>
+            <div class="body-section-title">득 / 실</div>
+            <div class="pc-list">
+              <div class="pc-item pro">"이미 아는 느낌" 진입 친밀감</div>
+              <div class="pc-item pro">페르소나·서비스명 일원화</div>
+              <div class="pc-item pro">"My BIA is KIM" 캠페인 확장</div>
+              <div class="pc-item con">사람 이름으로 읽혀 플랫폼 인식 약화</div>
+              <div class="pc-item con">비KPOP 확장성 제한</div>
+              <div class="pc-item con">기존 인지 자산 리셋 필요</div>
+            </div>
+          </div>
+          <div>
+            <div class="body-section-title">평가</div>
+            <div class="score-grid">
+              <div class="score-item"><span class="score-label">Korea 진정성</span><div class="score-bar-track"><div class="score-bar-fill" style="width:75%"></div></div></div>
+              <div class="score-item"><span class="score-label">글로벌 포지셔닝</span><div class="score-bar-track"><div class="score-bar-fill" style="width:85%"></div></div></div>
+              <div class="score-item"><span class="score-label">팬덤 직결성</span><div class="score-bar-track"><div class="score-bar-fill" style="width:100%"></div></div></div>
+              <div class="score-item"><span class="score-label">비KPOP 확장</span><div class="score-bar-track"><div class="score-bar-fill" style="width:35%"></div></div></div>
+              <div class="score-item"><span class="score-label">실행 리스크</span><div class="score-bar-track"><div class="score-bar-fill" style="width:70%; background:var(--hot-pink)"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 옵션 3: KBIA ── -->
+    <div class="card-wide" onclick="toggleCard(this)">
+      <div class="card-wide-header">
+        <div class="card-badge-num">3</div>
+        <div class="card-name-block">
+          <div class="card-name">KBIA</div>
+          <div class="card-tagline">K + BIA 압축 · 이니셜 구조</div>
+        </div>
+        <div class="card-preview">로고·타이포 설계에 유리 · 플랫폼명으로 명확히 읽힘</div>
+        <div class="chevron">
+          <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3.5L5 6.5L8 3.5"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div>
+            <div class="body-section-title">설명</div>
+            <div class="body-desc">"K-culture의 최애"를 네 글자로 압축. 이니셜 구조라 로고·타이포 설계에 유리. 서비스명과 페르소나를 분리 운영할 수 있어 확장 전략에 유연함.</div>
+          </div>
+          <div>
+            <div class="body-section-title">득 / 실</div>
+            <div class="pc-list">
+              <div class="pc-item pro">플랫폼명으로 명확히 읽힘</div>
+              <div class="pc-item pro">글로벌 포지셔닝 자유도 높음</div>
+              <div class="pc-item pro">상표 등록 가능성 유리</div>
+              <div class="pc-item con">기존 인지 자산 리셋</div>
+              <div class="pc-item con">SEO 기간 소요</div>
+              <div class="pc-item con">한국 진정성 약화 가능</div>
+            </div>
+          </div>
+          <div>
+            <div class="body-section-title">평가</div>
+            <div class="score-grid">
+              <div class="score-item"><span class="score-label">Korea 진정성</span><div class="score-bar-track"><div class="score-bar-fill" style="width:45%"></div></div></div>
+              <div class="score-item"><span class="score-label">글로벌 포지셔닝</span><div class="score-bar-track"><div class="score-bar-fill" style="width:100%"></div></div></div>
+              <div class="score-item"><span class="score-label">팬덤 직결성</span><div class="score-bar-track"><div class="score-bar-fill" style="width:75%"></div></div></div>
+              <div class="score-item"><span class="score-label">비KPOP 확장</span><div class="score-bar-track"><div class="score-bar-fill" style="width:90%"></div></div></div>
+              <div class="score-item"><span class="score-label">실행 리스크</span><div class="score-bar-track"><div class="score-bar-fill" style="width:70%; background:var(--hot-pink)"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── 인사이트 패널 ── -->
+  <div class="insights-panel">
+    <div class="insights-title">설문 기반 네이밍 인사이트</div>
+    <div class="insights-grid">
+      <div class="insight-item">
+        <strong>유저 첫인상 1위 — Korean (49%)</strong>
+        977명 중 480명이 Bunjang을 한국적인 것과 가장 강하게 연결. 이름에 "K-" 또는 한국어가 들어가는 것이 자산.
+      </div>
+      <div class="insight-item">
+        <strong>핵심 포지셔닝 — Can't get anywhere else (38%)</strong>
+        "어디서도 구할 수 없는 것"을 찾는 곳이라는 정의가 가장 많이 동의받음. 희귀성·발견 정서가 이름에 담길 여지.
+      </div>
+      <div class="insight-item">
+        <strong>페르소나 동률 — Collector(34%) + Festival fan(33%)</strong>
+        진지한 큐레이터와 열정적 팬이 공존. 이름이 둘 중 한쪽으로만 좁혀지면 절반의 유저가 빠짐.
+      </div>
+      <div class="insight-item">
+        <strong>장소 1위 — Rare goods collection shop (48%)</strong>
+        Bunjang의 분위기를 "희귀한 것을 모아둔 컬렉션 가게"로 비유. 큐레이션·발견의 정서.
+      </div>
+      <div class="insight-item">
+        <strong>유저들의 멘탈 모델 — Korean version of eBay/Mercari</strong>
+        423건 응답 중 marketplace(19) · eBay(15) 빈도 1·2위. 친구에게 설명할 때 가장 많이 빌려오는 비유.
+      </div>
+      <div class="insight-item">
+        <strong>K-pop 정체성 vs 한국 일반 마켓 — 거의 동률</strong>
+        K-pop 플랫폼(37%) vs 일반 한국 마켓(34%). 두 정체성이 공존하기에 이름은 양쪽 다 끌어안을 여지가 필요.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 탐색 네이밍 그룹 ── -->
+  <div class="section-divider">
+    <div class="section-divider-label">탐색 네이밍 — 팀원 아이디어 풀</div>
+    <div class="section-divider-note">카드를 클릭하면 의미 확인</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <!-- Lou — K-팬덤 감성 -->
+  <div>
+    <div class="group-header">
+      <span class="group-author">
+        <span class="group-dot" style="background:var(--c-lou)"></span>
+        Lou
+      </span>
+      <span class="group-summary">K-팬덤 정서 · 감탄사 · 친밀감</span>
+    </div>
+    <div class="name-card-grid">
+      <div class="name-card" data-author="Lou" onclick="openModal(this)" data-name="LYSM" data-formula="Love Ya So -Merch" data-meaning="Beyond Merch, Connect Hearts" data-desc="팬덤 표현 'love you so much'를 변형한 약어. 굿즈 너머의 감정적 연결을 강조하는 컨셉. 친밀하고 감정적인 톤을 전면화.">
+        <div>
+          <div class="name-card-title">LYSM</div>
+          <div class="name-card-formula">Love Ya So -Merch</div>
+        </div>
+        <div class="name-card-author">Lou</div>
+      </div>
+      <div class="name-card" data-author="Lou" onclick="openModal(this)" data-name="GATTA" data-formula="갓다" data-meaning="한국어 '갓다'(획득했다, 갖고 있다)에서 따온 이름. 원하는 것을 손에 넣은 순간의 감각을 그대로 이름에 담음." data-desc="한국어 동사를 영어 표기로 옮겨 글로벌하면서도 한국적인 느낌을 동시에 전달.">
+        <div>
+          <div class="name-card-title">GATTA</div>
+          <div class="name-card-formula">갓다 · 획득의 감각</div>
+        </div>
+        <div class="name-card-author">Lou</div>
+      </div>
+      <div class="name-card" data-author="Lou" onclick="openModal(this)" data-name="KKOK" data-formula="꼭" data-meaning="한국어 '꼭'(필수, 반드시)을 음차한 이름. '꼭 사야 해' 같은 팬덤 정서와 직결." data-desc="짧고 임팩트 있는 발음. 한국어 음운을 그대로 살린 직관적 네이밍.">
+        <div>
+          <div class="name-card-title">KKOK</div>
+          <div class="name-card-formula">꼭 · 필수의 감각</div>
+        </div>
+        <div class="name-card-author">Lou</div>
+      </div>
+      <div class="name-card" data-author="Lou" onclick="openModal(this)" data-name="KBIA" data-formula="From. Bias in Korea" data-meaning="한국에 있는 최애를 내 곁으로. 'K' + 'bias(최애)'의 압축형. 메인안에 포함된 옵션 3과 동일 발상." data-desc="K-팬덤 언어를 그대로 가져와 정체성과 기능을 동시에 표현.">
+        <div>
+          <div class="name-card-title">KBIA</div>
+          <div class="name-card-formula">From. Bias in Korea</div>
+        </div>
+        <div class="name-card-author">Lou</div>
+      </div>
+      <div class="name-card" data-author="Lou" onclick="openModal(this)" data-name="KOOKY" data-formula="From. Bias in Korea" data-meaning="한국에 있는 최애를 내 곁으로. K-pop 팬덤 사이에서 친근한 음운." data-desc="개성과 친밀감이 함께 묻어나는 발음. 캐릭터·페르소나 설계가 자연스러움.">
+        <div>
+          <div class="name-card-title">KOOKY</div>
+          <div class="name-card-formula">From. Bias in Korea</div>
+        </div>
+        <div class="name-card-author">Lou</div>
+      </div>
+      <div class="name-card" data-author="Lou" onclick="openModal(this)" data-name="MANNA!" data-formula="Where You Meet Korea" data-meaning="Where K-Style MANNA You — '만나'(meet)의 한국어 음운. 한국과의 만남이라는 컨셉을 직설적으로 표현." data-desc="한국어 동사를 글로벌하게 풀어낸 이름. 인사말처럼 친근한 톤.">
+        <div>
+          <div class="name-card-title">MANNA!</div>
+          <div class="name-card-formula">Where You Meet Korea</div>
+        </div>
+        <div class="name-card-author">Lou</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hodo — 기능 직결 -->
+  <div>
+    <div class="group-header">
+      <span class="group-author">
+        <span class="group-dot" style="background:var(--c-hodo)"></span>
+        Hodo
+      </span>
+      <span class="group-summary">기능과 행동을 직접 연결하는 합성어</span>
+    </div>
+    <div class="name-card-grid">
+      <div class="name-card" data-author="Hodo" onclick="openModal(this)" data-name="Konnect" data-formula="K + connect" data-meaning="한국과의 연결을 강조한 합성어. 글로벌 유저와 한국 셀러를 잇는다는 본질적 기능을 그대로 이름에." data-desc="발음 친숙. 'connect'의 의미가 명확하게 전달됨.">
+        <div>
+          <div class="name-card-title">Konnect</div>
+          <div class="name-card-formula">K + connect</div>
+        </div>
+        <div class="name-card-author">Hodo</div>
+      </div>
+      <div class="name-card" data-author="Hodo" onclick="openModal(this)" data-name="BiasList" data-formula="Bias + List" data-meaning="최애 리스팅. 좋아하는 것들을 모아 둔 리스트라는 기능적 직결성." data-desc="K-팬덤 언어 'bias'를 활용. 위시리스트·컬렉션 기능을 자연스럽게 연상.">
+        <div>
+          <div class="name-card-title">BiasList</div>
+          <div class="name-card-formula">Bias + List · 최애 리스팅</div>
+        </div>
+        <div class="name-card-author">Hodo</div>
+      </div>
+      <div class="name-card" data-author="Hodo" onclick="openModal(this)" data-name="PocaVault" data-formula="Poca + Vault" data-meaning="포카(포토카드) 안전거래의 의미. 안전한 보관함이라는 신뢰 정서를 강조." data-desc="포토카드 카테고리에 특화된 네이밍. 신뢰·보관·안전 키워드가 한 단어에.">
+        <div>
+          <div class="name-card-title">PocaVault</div>
+          <div class="name-card-formula">Poca + Vault · 포카 안전거래</div>
+        </div>
+        <div class="name-card-author">Hodo</div>
+      </div>
+      <div class="name-card" data-author="Hodo" onclick="openModal(this)" data-name="PullSet" data-formula="Pull + Set" data-meaning="원하는 세트를 끌어모은다는 행동성을 강조. 구체적 컬렉션 행위와 직결." data-desc="액션 동사 기반 이름. 발음·기억 용이하고 행동성이 강함.">
+        <div>
+          <div class="name-card-title">PullSet</div>
+          <div class="name-card-formula">Pull + Set · 컬렉션 행동</div>
+        </div>
+        <div class="name-card-author">Hodo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jayden — 한국어 + 직관 -->
+  <div>
+    <div class="group-header">
+      <span class="group-author">
+        <span class="group-dot" style="background:var(--c-jayden)"></span>
+        Jayden
+      </span>
+      <span class="group-summary">한국어 음운 + 글로벌 발음 친화</span>
+    </div>
+    <div class="name-card-grid">
+      <div class="name-card" data-author="Jayden" onclick="openModal(this)" data-name="Goodsby" data-formula="Goods + by" data-meaning="굿즈를 통해, 굿즈로부터. 글로벌하게 들리는 발음에 'goods' 의미가 직접 담김." data-desc="발음이 부드럽고 친근. 굿즈 거래 플랫폼의 본질을 직설적으로 표현.">
+        <div>
+          <div class="name-card-title">Goodsby</div>
+          <div class="name-card-formula">Goods + by</div>
+        </div>
+        <div class="name-card-author">Jayden</div>
+      </div>
+      <div class="name-card" data-author="Jayden" onclick="openModal(this)" data-name="Katch" data-formula="K + catch" data-meaning="한국에서 잡아낸다. 희귀 매물을 '낚아채는' 행위의 즐거움을 담음." data-desc="발음 짧고 강렬. 'Catch a deal' 같은 영어 표현과 자연스럽게 연결.">
+        <div>
+          <div class="name-card-title">Katch</div>
+          <div class="name-card-formula">K + catch · 한국에서 낚아채기</div>
+        </div>
+        <div class="name-card-author">Jayden</div>
+      </div>
+      <div class="name-card" data-author="Jayden" onclick="openModal(this)" data-name="Giiiik" data-formula="geek" data-meaning="덕후·덕질의 정서를 그대로. 'geek'를 변형한 표기로 K-팬덤 자생 정서를 반영." data-desc="개성 있는 표기. K-pop 팬덤의 자생 언어 감성과 잘 맞음.">
+        <div>
+          <div class="name-card-title">Giiiik</div>
+          <div class="name-card-formula">geek · 덕질의 즐거움</div>
+        </div>
+        <div class="name-card-author">Jayden</div>
+      </div>
+      <div class="name-card" data-author="Jayden" onclick="openModal(this)" data-name="JJOOP" data-formula="Google it · Uber it 처럼" data-meaning="'I JJOOP it' — 'Google it'이나 'Uber it'처럼 동사화될 수 있는 가능성을 노린 이름." data-desc="브랜드를 동사로 만드는 야심 찬 시도. 발음 임팩트가 강함.">
+        <div>
+          <div class="name-card-title">JJOOP</div>
+          <div class="name-card-formula">동사화 가능성 · "I JJOOP it"</div>
+        </div>
+        <div class="name-card-author">Jayden</div>
+      </div>
+      <div class="name-card" data-author="Jayden" onclick="openModal(this)" data-name="BUNJANG" data-formula="Buy Unique Niche, Just Acquire New Grails" data-meaning="기존 이름을 유지하면서 글로벌 유저에게 의미를 부여. 'BUNJANG'을 acronym으로 재해석." data-desc="기존 자산을 유지하면서 새로운 의미층 부여. SEO 자산 보존 + 글로벌 의미 확장.">
+        <div>
+          <div class="name-card-title">BUNJANG</div>
+          <div class="name-card-formula">Buy Unique Niche, Just Acquire New Grails</div>
+        </div>
+        <div class="name-card-author">Jayden</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Riri — 큐레이션 공간 -->
+  <div>
+    <div class="group-header">
+      <span class="group-author">
+        <span class="group-dot" style="background:var(--c-riri)"></span>
+        Riri
+      </span>
+      <span class="group-summary">최애를 모아두는 공간 · 컬렉션의 집</span>
+    </div>
+    <div class="name-card-grid">
+      <div class="name-card" data-author="Riri" onclick="openModal(this)" data-name="Biashaus" data-formula="bias(최애) + haus(집)" data-meaning="최애의 상품을 모아놓은 공간. K-pop에 한정되지 않아 좋을 것 같음. Bauhaus 스타일의 안정적 어감." data-desc="최애의 집이라는 따뜻한 정서 + Bauhaus의 큐레이션·디자인 정서가 결합.">
+        <div>
+          <div class="name-card-title">Biashaus</div>
+          <div class="name-card-formula">bias + haus · 최애의 집</div>
+        </div>
+        <div class="name-card-author">Riri</div>
+      </div>
+      <div class="name-card" data-author="Riri" onclick="openModal(this)" data-name="Biasly" data-formula="Bias + ly" data-meaning="최애에 빠진 상태를 부사화. 형용사·부사로 자연스럽게 확장 가능." data-desc="가벼운 톤. K-팬덤 신조어처럼 자연스럽게 받아들여질 가능성.">
+        <div>
+          <div class="name-card-title">Biasly</div>
+          <div class="name-card-formula">Bias + ly</div>
+        </div>
+        <div class="name-card-author">Riri</div>
+      </div>
+      <div class="name-card" data-author="Riri" onclick="openModal(this)" data-name="Ulthaus" data-formula="ult(최최애) + haus(집)" data-meaning="최최애(ultimate bias)의 상품을 모아놓은 공간. K-pop에 한정되지 않아 좋을 것 같음." data-desc="ult는 영어권에서 'ultimate'의 약어로 사용. 가장 사랑하는 것을 모은 집이라는 강한 정서.">
+        <div>
+          <div class="name-card-title">Ulthaus</div>
+          <div class="name-card-formula">ult + haus · 최최애의 집</div>
+        </div>
+        <div class="name-card-author">Riri</div>
+      </div>
+      <div class="name-card" data-author="Riri" onclick="openModal(this)" data-name="Ulttrove" data-formula="ult(최최애) + trove(보물창고)" data-meaning="최최애(ultimate bias)의 상품을 모아놓은 보물창고. 'treasure trove'의 정서 활용." data-desc="설문에서 'treasure trove' 표현이 6건 등장한 정서 직결. 발견·희귀성이 이름에 담김.">
+        <div>
+          <div class="name-card-title">Ulttrove</div>
+          <div class="name-card-formula">ult + trove · 최최애의 보물창고</div>
+        </div>
+        <div class="name-card-author">Riri</div>
+      </div>
+      <div class="name-card" data-author="Riri" onclick="openModal(this)" data-name="wetrove" data-formula="we + trove" data-meaning="우리의 상품을 모아놓은 공간. 약간 위버스 따라한 느낌이 있을지도." data-desc="공동체적 어감. 'trove'의 보물 정서는 살리지만 'we'가 다소 평범할 수 있음.">
+        <div>
+          <div class="name-card-title">wetrove</div>
+          <div class="name-card-formula">we + trove · 우리의 보물창고</div>
+        </div>
+        <div class="name-card-author">Riri</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Whale — K + 행동 동사 -->
+  <div>
+    <div class="group-header">
+      <span class="group-author">
+        <span class="group-dot" style="background:var(--c-whale)"></span>
+        Whale (김민교)
+      </span>
+      <span class="group-summary">K + 짧은 영어 동사·명사 · 임팩트 강한 발음</span>
+    </div>
+    <div class="name-card-grid">
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="GET" data-formula="짧은 동사" data-meaning="의미는 좋고 K가 없어요. 행동성을 강조한 짧은 동사 기반." data-desc="단순하고 강렬. 다만 'K' 정체성이 없어서 한국 정체성 약함.">
+        <div>
+          <div class="name-card-title">GET</div>
+          <div class="name-card-formula">짧은 동사 · 행동성</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="Look" data-formula="look + 100+k" data-meaning="탐색·발견의 행동을 직접 표현. '100+k'와 결합 가능성." data-desc="탐색의 정서가 직설적. Bunjang의 'rabbit hole' 정서와 연결 가능.">
+        <div>
+          <div class="name-card-title">Look</div>
+          <div class="name-card-formula">look + 100+k</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="Keep" data-formula="K가 있는 짧은 동사" data-meaning="의미도 좋고 K임. 다만 구매가 아니라 부정적인가?라는 우려." data-desc="'K'가 자연스럽게 포함된 동사. 컬렉션의 정서가 묻어남.">
+        <div>
+          <div class="name-card-title">Keep</div>
+          <div class="name-card-formula">K + eep · 컬렉션</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="LiKe" data-formula="K가 좋아" data-meaning="K가 좋아~ 라는 직접적 정서. 가장 단순한 표현 방식." data-desc="발음 친근. 'Like' 동사와 자연스럽게 연결.">
+        <div>
+          <div class="name-card-title">LiKe</div>
+          <div class="name-card-formula">K가 좋아</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="Kick" data-formula="K + ick" data-meaning="킥처럼 빠르게 K배송. 속도와 임팩트의 정서." data-desc="발음 강렬. 빠른 배송·신속한 거래라는 기능적 의미와도 연결.">
+        <div>
+          <div class="name-card-title">Kick</div>
+          <div class="name-card-formula">K + ick · 빠른 K배송</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="K:O" data-formula="케이오" data-meaning="K - 좋다! 발음이 한국어 '좋다'와 연결되는 중의적 표현." data-desc="기호 사용으로 시각적 차별점. 발음 자체가 K와 한국어 정서를 동시에 담음.">
+        <div>
+          <div class="name-card-title">K:O</div>
+          <div class="name-card-formula">케이오 · K - 좋다!</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="Karry" data-formula="K + carry" data-meaning="K-굿즈를 carry. 운반·배송의 의미를 K와 결합." data-desc="발음 부드럽고 기억 용이. 글로벌 배송이라는 본질 기능과 직결.">
+        <div>
+          <div class="name-card-title">Karry</div>
+          <div class="name-card-formula">K + carry</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="Kore" data-formula="K + core" data-meaning="한국 코어, 한국의 본질. 'core'를 활용해 핵심·본질 강조." data-desc="발음이 'Korea'와 자연스럽게 연결. 한국의 코어를 다루는 곳이라는 무게감.">
+        <div>
+          <div class="name-card-title">Kore</div>
+          <div class="name-card-formula">K + core · 한국의 본질</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="Kollect" data-formula="K + collect" data-meaning="K-굿즈를 모은다. 컬렉션 행위를 직접 이름에." data-desc="컬렉터 페르소나(설문 34%)와 직결. 'collection' 정서가 강함.">
+        <div>
+          <div class="name-card-title">Kollect</div>
+          <div class="name-card-formula">K + collect · 컬렉션</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="POKA" data-formula="poca + K" data-meaning="포토카드의 'poca'에 K를 더한 변형. 포토카드 카테고리에 특화." data-desc="K-pop 팬덤 자생 언어 'poca'를 활용. 포토카드 카테고리 색채가 강함.">
+        <div>
+          <div class="name-card-title">POKA</div>
+          <div class="name-card-formula">poca + K</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="Fancake" data-formula="pancake + Fan + cake" data-meaning="간편한 느낌, 일단 K 들어있음. 크림처럼 (Carry A KoraE) 개역지 부리기. 팬들을 위한 케이크." data-desc="놀이 정서. 가볍고 친근하지만 의미층이 다소 모호할 수 있음.">
+        <div>
+          <div class="name-card-title">Fancake</div>
+          <div class="name-card-formula">pancake + Fan · 팬들을 위한 케이크</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="Kavorite" data-formula="K + Favorite" data-meaning="K-favorite. 좋아하는 것을 모은 곳이라는 직설적 표현." data-desc="favorite 정서가 명확. K-pop 팬덤 정서와 자연스럽게 연결.">
+        <div>
+          <div class="name-card-title">Kavorite</div>
+          <div class="name-card-formula">K + Favorite</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+      <div class="name-card" data-author="Whale" onclick="openModal(this)" data-name="FavKids" data-formula="Favorite + Kids" data-meaning="K-idols을 의미. 좋아하는 아이돌이라는 직접적 의미." data-desc="아이돌 팬덤에 특화된 네이밍. 다만 'kids'가 다소 어린 어감을 줄 수 있음.">
+        <div>
+          <div class="name-card-title">FavKids</div>
+          <div class="name-card-formula">Favorite + Kids · K-idols</div>
+        </div>
+        <div class="name-card-author">Whale</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">탐색 네이밍 카드를 클릭하면 의미·설명이 모달로 열립니다</div>
+
+</main>
+
+<!-- ── MODAL ── -->
+<div class="modal-backdrop" id="modal" onclick="closeModalBackdrop(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-close" onclick="closeModal()">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M2 2L10 10M10 2L2 10"/>
+      </svg>
+    </div>
+    <div class="modal-author-tag">
+      <span class="modal-author-dot" id="modal-dot"></span>
+      <span id="modal-author">—</span>
+    </div>
+    <div class="modal-title" id="modal-title">—</div>
+    <div class="modal-formula" id="modal-formula">—</div>
+    <div class="modal-section">
+      <div class="modal-section-title">의미</div>
+      <div class="modal-meaning" id="modal-meaning">—</div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">코멘트</div>
+      <div class="modal-desc" id="modal-desc">—</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleCard(el) {
+  const body = el.querySelector('.card-body');
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.card-wide').forEach(c => {
+    c.classList.remove('open');
+    c.querySelector('.card-body').classList.remove('open');
+  });
+  if (!isOpen) {
+    el.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+const authorColors = {
+  Lou: '#F5A78D',
+  Hodo: '#9AA5C0',
+  Jayden: '#F5D67A',
+  Riri: '#F2A6CC',
+  Whale: '#9CC8F2',
+};
+
+function openModal(el) {
+  const name = el.dataset.name;
+  const formula = el.dataset.formula;
+  const meaning = el.dataset.meaning;
+  const desc = el.dataset.desc;
+  const author = el.dataset.author;
+  
+  document.getElementById('modal-title').textContent = name;
+  document.getElementById('modal-formula').textContent = formula;
+  document.getElementById('modal-meaning').textContent = meaning;
+  document.getElementById('modal-desc').textContent = desc;
+  document.getElementById('modal-author').textContent = author;
+  document.getElementById('modal-dot').style.background = authorColors[author] || '#888';
+  
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalBackdrop(e) {
+  if (e.target.id === 'modal') closeModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
